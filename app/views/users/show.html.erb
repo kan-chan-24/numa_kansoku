@@ -1,0 +1,26 @@
+<% content_for :title, "#{@user.nickname} | みんなの沈没観測所" %>
+
+<div class="bg-base-100 rounded-box card-flat grain p-5 text-center mb-4">
+  <p class="text-6xl"><%= @user.icon %></p>
+  <h1 class="text-xl font-extrabold mt-2"><%= @user.nickname %></h1>
+  <% if @user.paused? %><p class="badge badge-accent mt-1">観測拒否中</p><% end %>
+  <p class="text-sm opacity-70 mt-3">今週の沈没時間</p>
+  <p class="font-mono text-3xl"><%= NumaRules.format_minutes(@weekly_seconds) %></p>
+  <% if @user != current_user %>
+    <div class="mt-4">
+      <% if current_user.following?(@user) %>
+        <%= button_to "フォローをやめる", user_follow_path(@user), method: :delete, class: "btn btn-sm btn-outline" %>
+      <% else %>
+        <%= button_to "＋フォローする", user_follow_path(@user), class: "btn btn-sm btn-primary" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+
+<h2 class="font-bold mb-2">観測記録</h2>
+<div class="space-y-4">
+  <%= render partial: "feed_items/feed_item", collection: @feed_items %>
+</div>
+<% if @feed_items.empty? %>
+  <p class="text-center opacity-60 py-10">まだ記録はありません</p>
+<% end %>

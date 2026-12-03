@@ -1,0 +1,16 @@
+<div class="bg-base-100 rounded-box card-flat grain p-5">
+  <h1 class="text-xl font-extrabold mb-4">メールアドレス・パスワードの変更</h1>
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
+    <label class="text-sm opacity-70">メールアドレス</label>
+    <%= f.email_field :email, autocomplete: "email", class: "input w-full mb-3" %>
+    <label class="text-sm opacity-70">新しいパスワード（変えない場合は空欄）</label>
+    <%= f.password_field :password, autocomplete: "new-password", class: "input w-full mb-3" %>
+    <label class="text-sm opacity-70">新しいパスワード（確認）</label>
+    <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "input w-full mb-3" %>
+    <label class="text-sm opacity-70">現在のパスワード（必須）</label>
+    <%= f.password_field :current_password, autocomplete: "current-password", class: "input w-full mb-4" %>
+    <%= f.submit "変更する", class: "btn btn-primary w-full" %>
+  <% end %>
+  <%= link_to "マイページに戻る", mypage_path, class: "btn btn-ghost btn-sm w-full mt-3" %>
+</div>

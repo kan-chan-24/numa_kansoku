@@ -1,0 +1,14 @@
+ja:
+  activerecord:
+    models:
+      user: 観測員
+    attributes:
+      user_app:
+        name: アプリ名
+      user:
+        nickname: ニックネーム
+        icon: アイコン
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード（確認）
+        current_password: 現在のパスワード

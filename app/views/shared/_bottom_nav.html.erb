@@ -1,0 +1,10 @@
+<nav class="md:hidden fixed bottom-0 inset-x-0 z-20 bg-base-300 border-t hairline" style="padding-bottom: env(safe-area-inset-bottom)">
+  <div class="max-w-md mx-auto grid grid-cols-4">
+    <% nav_items.each do |path, icon, label, active| %>
+      <%= link_to path, class: "flex flex-col items-center gap-1 py-2 text-[11px] tracking-wider #{active ? 'text-primary font-bold' : 'opacity-70'}" do %>
+        <%= nav_icon(icon) %>
+        <span><%= label %></span>
+      <% end %>
+    <% end %>
+  </div>
+</nav>

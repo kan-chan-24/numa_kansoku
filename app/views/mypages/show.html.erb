@@ -1,0 +1,91 @@
+<% content_for :title, "マイページ | みんなの沈没観測所" %>
+
+<div class="space-y-5">
+  <%= link_to user_path(@user), class: "grain flex items-center gap-3 rounded-box px-4 py-3 border border-primary/60 bg-primary/10 active:scale-[0.99] transition" do %>
+    <span class="text-3xl shrink-0"><%= @user.icon %></span>
+    <span class="flex-1 min-w-0">
+      <span class="block text-[10px] tracking-[0.3em] text-primary">今週の沈没時間</span>
+      <span class="block font-bold"><%= NumaRules.format_minutes(@user.weekly_seconds) %></span>
+    </span>
+    <span class="shrink-0 rounded-full bg-primary text-primary-content text-xs font-bold px-3 py-1.5">自分の観測記録を見る →</span>
+  <% end %>
+
+  <section class="bg-base-100 rounded-box card-flat grain p-4">
+    <h2 class="font-bold mb-3">🪪 プロフィール</h2>
+    <%= form_with model: @user, url: mypage_path, method: :patch do |f| %>
+      <% if @user.errors.any? %>
+        <div class="alert alert-error text-sm mb-3"><%= @user.errors.full_messages.join("、") %></div>
+      <% end %>
+      <label class="text-sm opacity-70">ニックネーム</label>
+      <%= f.text_field :nickname, class: "input w-full mb-3", maxlength: 20 %>
+      <label class="text-sm opacity-70">アイコン</label>
+      <div class="grid grid-cols-6 gap-2 mt-1">
+        <% NumaRules::ICONS.each do |icon| %>
+          <label class="cursor-pointer">
+            <%= f.radio_button :icon, icon, class: "peer hidden" %>
+            <span class="block text-center text-2xl rounded-field py-1 bg-base-300/50 peer-checked:bg-primary/40 peer-checked:ring-2 ring-primary"><%= icon %></span>
+          </label>
+        <% end %>
+      </div>
+      <%= f.submit "保存する", class: "btn btn-primary btn-sm w-full mt-3" %>
+    <% end %>
+  </section>
+
+  <section class="bg-base-100 rounded-box card-flat grain p-4">
+    <h2 class="font-bold mb-3">📱 観測するアプリ</h2>
+    <%= render "mypages/app_form", user: @user, return_to: mypage_path %>
+  </section>
+
+  <section class="bg-base-100 rounded-box card-flat grain p-4">
+    <h2 class="font-bold mb-1">🔗 ショートカット用の専用URL</h2>
+    <p class="text-xs opacity-70 mb-3">設定のしかたは <%= link_to "初回設定の手順", tutorial_path(4), class: "link link-primary" %> を見てください。</p>
+    <%= render "mypages/shortcut_urls", user: @user %>
+    <%= button_to "専用URLを再発行する", token_path, method: :patch, class: "btn btn-ghost btn-xs mt-3",
+          form: { data: { turbo_confirm: "今のURLは使えなくなります。ショートカットの貼り替えが必要です。再発行しますか？" } } %>
+  </section>
+
+  <section class="bg-base-100 rounded-box card-flat grain p-4" data-controller="push">
+    <h2 class="font-bold mb-1">🔔 通知</h2>
+    <p class="text-xs opacity-70 mb-3">沈没が公開されたとき・観測限界のときに、あなたにだけ届きます。</p>
+    <button type="button" class="btn btn-secondary btn-sm w-full" data-action="push#enable">通知をONにする</button>
+    <p class="text-xs mt-2" data-push-target="status"></p>
+  </section>
+
+  <section class="bg-base-100 rounded-box card-flat grain p-4">
+    <h2 class="font-bold mb-1">⏸️ 観測の一時停止</h2>
+    <% if current_user.paused? %>
+      <p class="text-xs opacity-70 mb-3">いまは観測拒否中です。再開すると「観測区域に戻ってきました」と公開されます。</p>
+      <%= button_to "観測を再開する", pause_path, method: :delete, class: "btn btn-primary btn-sm w-full" %>
+    <% else %>
+      <p class="text-xs opacity-70 mb-3">停止すると「観測を拒否しました」とみんなに公開されます。</p>
+      <%= button_to "観測を一時停止する", pause_path, class: "btn btn-outline btn-accent btn-sm w-full",
+            form: { data: { turbo_confirm: "「観測を拒否しました」とみんなに公開されます。停止しますか？" } } %>
+    <% end %>
+  </section>
+
+  <section class="bg-base-100 rounded-box card-flat grain p-4">
+    <h2 class="font-bold mb-1">🧪 テスト送信</h2>
+    <p class="text-xs opacity-70 mb-3">ショートカットの代わりに、ここから「開いた」「閉じた」を送れます。</p>
+    <div class="grid grid-cols-2 gap-2">
+      <%= button_to "開いた", start_test_ping_path, class: "btn btn-sm w-full" %>
+      <%= button_to "閉じた", finish_test_ping_path, class: "btn btn-sm w-full" %>
+    </div>
+    <% if test_tools_enabled? %>
+      <p class="text-xs opacity-70 mt-4 mb-2">開発用：○分沈んだことにする</p>
+      <div class="grid grid-cols-4 gap-2">
+        <% [7, 32, 95, 180].each do |m| %>
+          <%= button_to "#{m}分", fake_test_ping_path(minutes: m), class: "btn btn-xs w-full" %>
+        <% end %>
+      </div>
+    <% end %>
+  </section>
+
+  <section class="bg-base-100 rounded-box card-flat grain p-4 space-y-2">
+    <h2 class="font-bold mb-1">⚙️ アカウント</h2>
+    <%= link_to "メールアドレス・パスワードの変更", edit_user_registration_path, class: "btn btn-ghost btn-sm w-full" %>
+    <%= link_to "初回設定をもう一度見る", tutorial_path(1), class: "btn btn-ghost btn-sm w-full" %>
+    <%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "btn btn-ghost btn-sm w-full" %>
+    <%= button_to "退会する", user_registration_path, method: :delete, class: "btn btn-error btn-outline btn-sm w-full",
+          form: { data: { turbo_confirm: "退会すると、これまでの沈没記録はすべて削除されます。本当に退会しますか？" } } %>
+  </section>
+</div>

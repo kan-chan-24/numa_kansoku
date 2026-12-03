@@ -1,0 +1,8 @@
+<nav class="hidden md:flex items-center gap-1">
+  <% nav_items.each do |path, icon, label, active| %>
+    <%= link_to path, class: "flex items-center gap-2 px-3 py-2 rounded-full text-sm tracking-wider #{active ? 'bg-primary/15 text-primary font-bold' : 'opacity-75 hover:opacity-100'}" do %>
+      <%= nav_icon(icon, size: "w-4 h-4") %>
+      <span><%= label %></span>
+    <% end %>
+  <% end %>
+</nav>

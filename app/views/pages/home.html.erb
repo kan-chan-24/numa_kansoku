@@ -1,0 +1,40 @@
+<div class="relative mt-2 mb-6 px-6 pt-10 pb-8 text-center border hairline" style="border-radius: 9rem 9rem 1rem 1rem;">
+  <div class="absolute inset-2 border hairline pointer-events-none" style="border-radius: 8.5rem 8.5rem 0.6rem 0.6rem;"></div>
+  <div class="flex justify-center items-center gap-2 text-primary text-xs mb-6">
+    <span class="w-1 h-1 rounded-full bg-base-content/60"></span><span class="w-1 h-1 rounded-full bg-base-content/60"></span>
+    <span>✦</span>
+    <span class="w-1 h-1 rounded-full bg-base-content/60"></span><span class="w-1 h-1 rounded-full bg-base-content/60"></span>
+  </div>
+  <span class="bubble w-1.5 h-1.5 left-[22%] top-56" style="animation-delay:0s"></span>
+  <span class="bubble w-1 h-1 left-[76%] top-60" style="animation-delay:2s"></span>
+  <span class="bubble w-2 h-2 left-[68%] top-64" style="animation-delay:4s"></span>
+  <p class="text-primary text-sm tracking-[0.5em]">みんなの</p>
+  <h1 class="display text-[2.6rem] leading-tight mt-1">沈没<br>観測所</h1>
+  <div class="sparkle-rule my-6"><span>✦</span></div>
+  <p class="text-base font-bold tracking-widest text-secondary">つい見ちゃった時間、<br>ぜんぶバレる。</p>
+  <div class="flex justify-center gap-10 text-primary mt-6 text-sm"><span>✦</span><span>✦</span><span>✦</span></div>
+</div>
+
+<div class="depth-3 grain rounded-box p-4 mb-6">
+  <div class="flex items-center gap-2 text-sm">
+    <span class="text-2xl">🐸</span><span class="font-bold">かえる</span><span class="ml-auto text-xs opacity-60">たった今</span>
+  </div>
+  <p class="mt-3 text-xs tracking-widest opacity-70">動画アプリ で沈没を確認</p>
+  <div class="flex items-end justify-between">
+    <p class="text-3xl font-bold tracking-wider">32分</p>
+    <div class="text-right"><p class="text-[10px] tracking-[0.3em] opacity-60 mb-1">沈没具合</p><%= depth_badge("肩まで", 3) %></div>
+  </div>
+  <p class="mt-3 text-sm border-t hairline pt-3"><span class="opacity-70">この時間があれば…</span><br><span class="font-bold text-secondary">✦ カップ麺が10個できた</span></p>
+</div>
+
+<div class="space-y-3 text-sm mb-8">
+  <div class="bg-base-100 rounded-box card-flat grain p-4 flex gap-3"><span class="text-primary">✦</span><p>アプリを開いて閉じるだけ。<br>入力はゼロ。</p></div>
+  <div class="bg-base-100 rounded-box card-flat grain p-4 flex gap-3"><span class="text-primary">✦</span><p>沈んだ時間に応じて、<br>「水たまり」から「マリアナ海溝」まで称号がつく。</p></div>
+  <div class="bg-base-100 rounded-box card-flat grain p-4 flex gap-3"><span class="text-primary">✦</span><p>毎週、いちばん深く沈んだ人が発表される。</p></div>
+</div>
+
+<div class="space-y-2">
+  <%= link_to "観測員になる（無料）", new_user_registration_path, class: "btn btn-primary w-full" %>
+  <%= link_to "ログイン", new_user_session_path, class: "btn btn-ghost w-full" %>
+</div>
+<p class="text-xs opacity-50 text-center mt-4">※ iPhone専用です</p>

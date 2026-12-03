@@ -1,0 +1,31 @@
+<% content_for :title, "観測員登録 5/5" %>
+<%= render "tutorials/progress", step: 5 %>
+
+<div class="bg-base-100 rounded-box card-flat grain p-5 space-y-4 text-center">
+  <h1 class="text-xl font-extrabold">🧪 動作テスト</h1>
+  <p class="text-sm">観測するアプリを<strong>一度開いて、すぐ閉じて</strong>から、この画面に戻ってきてください。</p>
+  <p class="text-xs opacity-70">（テストは5分未満なので、沈没報告は公開されません）</p>
+
+  <% if @received %>
+    <div class="py-6">
+      <p class="text-6xl">📡</p>
+      <p class="text-lg font-extrabold text-primary mt-2">受信しました！設定完了です</p>
+    </div>
+    <%= button_to "観測員登録を完了する", complete_tutorial_path, class: "btn btn-primary w-full" %>
+  <% else %>
+    <div class="py-6">
+      <p class="text-6xl animate-pulse">📡</p>
+      <p class="mt-2 opacity-80">まだ受信していません…</p>
+    </div>
+    <%= link_to "受信を確認する", tutorial_path(5, retry: 1), class: "btn btn-secondary w-full" %>
+    <details class="text-left text-xs opacity-80 bg-base-300/50 rounded-box p-3">
+      <summary class="font-bold cursor-pointer">うまくいかないときは</summary>
+      <ul class="list-disc list-inside mt-2 space-y-1">
+        <li>オートメーションが「すぐに実行」になっているか</li>
+        <li>URLを途中で切らずに全部貼れているか</li>
+        <li>電波のある場所で試しているか</li>
+      </ul>
+    </details>
+    <%= button_to "あとでやる（スキップ）", complete_tutorial_path, class: "btn btn-ghost btn-sm w-full" %>
+  <% end %>
+</div>

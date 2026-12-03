@@ -1,0 +1,28 @@
+<% content_for :title, "観測員 | みんなの沈没観測所" %>
+
+<h1 class="text-xl font-extrabold mb-3">🐟 観測員をさがす</h1>
+
+<%= form_with url: users_path, method: :get, class: "join w-full mb-4" do |f| %>
+  <%= f.text_field :q, value: @q, placeholder: "ニックネームで検索", class: "input join-item w-full" %>
+  <%= f.submit "検索", class: "btn btn-primary join-item" %>
+<% end %>
+
+<ul class="space-y-2">
+  <% @users.each do |user| %>
+    <li class="flex items-center gap-3 bg-base-100 rounded-box card-flat grain p-3">
+      <%= link_to user_path(user), class: "flex items-center gap-2 flex-1 min-w-0" do %>
+        <span class="text-2xl"><%= user.icon %></span>
+        <span class="font-bold truncate"><%= user.nickname %></span>
+        <% if user.paused? %><span class="badge badge-accent badge-xs">観測拒否中</span><% end %>
+      <% end %>
+      <% if @following_ids.include?(user.id) %>
+        <%= button_to "フォロー中", user_follow_path(user), method: :delete, class: "btn btn-sm btn-outline" %>
+      <% else %>
+        <%= button_to "＋フォローする", user_follow_path(user), class: "btn btn-sm btn-primary" %>
+      <% end %>
+    </li>
+  <% end %>
+</ul>
+<% if @users.empty? %>
+  <p class="text-center opacity-60 py-10">見つかりませんでした</p>
+<% end %>

@@ -1,0 +1,38 @@
+<% content_for :title, "ランキング | みんなの沈没観測所" %>
+
+<div class="text-center mb-4">
+  <p class="text-xs opacity-60"><%= WeeklyRanking.week_range_label %></p>
+  <h1 class="display text-xl">今週の最深沈没者</h1>
+</div>
+
+<div role="tablist" class="tabs tabs-box mb-4 grid grid-cols-2">
+  <%= tab_link "全体", ranking_path, @tab == "all" %>
+  <%= tab_link "局地観測", ranking_path(tab: "friends"), @tab == "friends" %>
+</div>
+
+<% if @rows.empty? %>
+  <div class="text-center py-16 opacity-70">
+    <p class="text-5xl mb-3">🏝️</p>
+    <p>今週はまだ誰も沈んでいません。</p>
+  </div>
+<% else %>
+  <ol class="space-y-2">
+    <% @rows.each do |row| %>
+      <% medal = nil %>
+      <li class="flex items-center gap-3 rounded-box p-3 <%= row.user == current_user ? 'bg-primary/20 border border-primary' : 'bg-base-100' %> <%= 'py-4' if row.rank == 1 %>">
+        <span class="w-8 h-8 grid place-items-center rounded-full text-sm font-bold <%= row.rank <= 3 ? 'bg-secondary text-secondary-content' : 'border hairline' %>"><%= row.rank %></span>
+        <%= link_to user_path(row.user), class: "flex items-center gap-2 flex-1 min-w-0" do %>
+          <span class="text-2xl"><%= row.user.icon %></span>
+          <span class="font-bold truncate"><%= row.user.nickname %></span>
+        <% end %>
+        <div class="text-right">
+          <p class="font-mono text-lg"><%= NumaRules.format_minutes(row.seconds) %></p>
+          <% if row.unmeasurable_count.positive? %>
+            <p class="text-[10px] text-accent">計測不能×<%= row.unmeasurable_count %></p>
+          <% end %>
+        </div>
+      </li>
+    <% end %>
+  </ol>
+  <p class="text-xs opacity-50 text-center mt-4">毎週月曜0時にリセットされます。計測不能は3時間として集計。</p>
+<% end %>

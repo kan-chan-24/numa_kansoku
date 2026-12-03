@@ -1,0 +1,11 @@
+<% content_for :title, "観測員登録 2/5" %>
+<%= render "tutorials/progress", step: 2 %>
+
+<div class="bg-base-100 rounded-box card-flat grain p-5">
+  <h1 class="text-lg font-extrabold mb-2">あなたがつい見過ぎちゃうアプリは？</h1>
+  <p class="text-sm opacity-80 mb-4">観測したいアプリの名前を、<br>自由に登録してください。<br>呼び方はなんでもOKです。</p>
+  <%= render "mypages/app_form", user: current_user, return_to: tutorial_path(2) %>
+  <% if current_user.apps.any? %>
+    <%= link_to "これで観測する", tutorial_path(3), class: "btn btn-primary w-full mt-4" %>
+  <% end %>
+</div>

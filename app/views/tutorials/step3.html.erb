@@ -1,0 +1,19 @@
+<% content_for :title, "観測員登録 3/5" %>
+<%= render "tutorials/progress", step: 3 %>
+
+<div class="bg-base-100 rounded-box card-flat grain p-5 space-y-4">
+  <h1 class="text-xl font-extrabold">🔔 ホーム画面に追加して、<br>通知をON</h1>
+  <p class="text-sm">iPhoneでは、ホーム画面に追加したアプリからでないと通知が届きません。</p>
+  <ol class="text-sm space-y-2 list-decimal list-inside bg-base-300/50 rounded-box p-3">
+    <li>Safariの<strong>共有ボタン（□↑）</strong>をタップ</li>
+    <li><strong>「ホーム画面に追加」</strong>をタップ</li>
+    <li>ホーム画面の「沈没観測所」から開き直す</li>
+    <li>下のボタンで通知をONにする</li>
+  </ol>
+  <div data-controller="push">
+    <button type="button" class="btn btn-secondary w-full" data-action="push#enable">通知をONにする</button>
+    <p class="text-xs mt-2" data-push-target="status"></p>
+  </div>
+  <p class="text-xs opacity-70">通知は、沈没が公開されたときと<br>観測限界のときに、あなたにだけ届きます。<br>あとからマイページでも設定できます。</p>
+  <%= link_to "つぎへ", tutorial_path(4), class: "btn btn-primary w-full" %>
+</div>

@@ -1,0 +1,20 @@
+<% if user.apps.empty? %>
+  <p class="text-sm opacity-70">まだ観測するアプリが登録されていません。</p>
+<% end %>
+<div class="space-y-4">
+  <% user.apps.each do |app| %>
+    <div class="bg-base-300/50 rounded-box p-3">
+      <p class="font-bold mb-2"><%= app.name %></p>
+      <% [["開いたとき用", api_dive_start_url(token: user.token, app: app.app_key)], ["閉じたとき用", api_dive_finish_url(token: user.token, app: app.app_key)]].each do |label, url| %>
+        <div class="mb-2" data-controller="clipboard">
+          <p class="text-xs opacity-70 mb-1"><%= label %></p>
+          <div class="join w-full">
+            <input type="text" readonly value="<%= url %>" class="input input-sm join-item w-full font-mono text-[11px]" data-clipboard-target="source">
+            <button type="button" class="btn btn-sm btn-primary join-item" data-action="clipboard#copy" data-clipboard-target="button">コピー</button>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+<p class="text-xs text-warning mt-3">このURLはあなた専用の会員証です。<br>他の人に見せないでください。</p>

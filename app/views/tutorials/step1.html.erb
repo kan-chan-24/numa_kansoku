@@ -1,0 +1,23 @@
+<% content_for :title, "観測員登録 1/5" %>
+<%= render "tutorials/progress", step: 1 %>
+
+<div class="bg-base-100 rounded-box card-flat grain p-5 space-y-4">
+  <h1 class="text-xl font-extrabold">🫧 ようこそ、観測員さん</h1>
+  <p class="text-sm">ここは、ショート動画やSNSに<br>つい沈んでしまった時間を、<br><strong class="text-secondary">勝手に観測して公開する</strong>場所です。</p>
+  <ol class="space-y-3 text-sm">
+    <li class="flex gap-3"><span class="text-2xl">📱</span><span>いつも通り、つい沈んでしまうアプリを<br>開いて、閉じるだけ。<br>その間の時間を自動で測ります。</span></li>
+    <li class="flex gap-3"><span class="text-2xl">⏱️</span><span>5分以上いたら、時間と水深の称号が<br>「沈没報告」として公開されます。</span></li>
+    <li class="flex gap-3"><span class="text-2xl">🍜</span><span>時間だけじゃなく、<br>「その間にできたはずのこと」も<br>みんなに公開されます。</span></li>
+    <li class="flex gap-3"><span class="text-2xl">🚨</span><span>充電切れなどで「閉じた」が届かないと、<br>時間が増え続けてしまいます。<br>その場合は3時間で打ち切り、<br>「計測不能」として公開します。</span></li>
+  </ol>
+  <div class="bg-base-300/50 rounded-box p-3 text-xs">
+    <p class="font-bold mb-1">水深の称号</p>
+    <dl class="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 mt-2">
+      <% [["水たまり", "5分〜", 1], ["ひざ下", "15分〜", 2], ["肩まで", "30分〜", 3], ["素潜り", "1時間〜", 4], ["深海", "1時間30分〜", 5], ["マリアナ海溝", "2時間30分〜", 6], ["計測不能", "3時間閉じなかった", 7]].each do |name, time, lv| %>
+        <dt><%= depth_badge(name, lv) %></dt><dd class="opacity-70"><%= time %></dd>
+      <% end %>
+    </dl>
+  </div>
+  <p class="text-xs opacity-70">※ iPhoneの「ショートカット」アプリを使うので、<br>iPhone専用です。</p>
+  <%= link_to "つぎへ", tutorial_path(2), class: "btn btn-primary w-full" %>
+</div>
