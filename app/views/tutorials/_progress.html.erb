@@ -1,5 +1,5 @@
-<ul class="steps w-full mb-5 text-[10px]">
-  <% %w[しくみ アプリ 通知 設定 テスト].each_with_index do |label, i| %>
+<ul class="steps w-full mb-5 text-[10px] [&>li]:min-w-0">
+  <% %w[しくみ アプリ 通知 設定 ルール テスト].each_with_index do |label, i| %>
     <li class="step <%= 'step-primary' if i + 1 <= step %>"><%= label %></li>
   <% end %>
 </ul>

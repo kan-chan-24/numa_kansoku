@@ -32,6 +32,16 @@
   </section>
 
   <section class="bg-base-100 rounded-box card-flat grain p-4">
+    <h2 class="font-bold mb-2">📜 観測のルール</h2>
+    <ul class="text-sm space-y-1.5 list-disc pl-5">
+      <li>5分以上で公開されます</li>
+      <li><span class="nw">ホーム画面や別のアプリに移ると、</span><span class="nw">観測が止まります</span></li>
+      <li class="text-accent font-bold">ロック中は観測が止まりません</li>
+      <li>3時間で計測不能になります</li>
+    </ul>
+  </section>
+
+  <section class="bg-base-100 rounded-box card-flat grain p-4">
     <h2 class="font-bold mb-3">📱 観測するアプリ</h2>
     <%= render "mypages/app_form", user: @user, return_to: mypage_path %>
   </section>

@@ -6,6 +6,11 @@
   <% end %>
 <% end %>
 
+<div class="flex items-start gap-2 rounded-box border border-accent/50 bg-accent/10 px-3 py-2 mb-3 text-xs">
+  <span class="shrink-0">⚠</span>
+  <span><span class="nw">ロックしても観測は続きます。</span><span class="nw">やめるときは、</span><span class="nw">ホーム画面か別のアプリへ。</span></span>
+</div>
+
 <% if @top %>
   <%= link_to ranking_path, class: "grain flex items-center gap-3 rounded-box px-4 py-3 mb-4 border border-secondary/60 bg-secondary/10 active:scale-[0.99] transition" do %>
     <span class="w-9 h-9 shrink-0 grid place-items-center rounded-full bg-secondary text-secondary-content font-black">1</span>

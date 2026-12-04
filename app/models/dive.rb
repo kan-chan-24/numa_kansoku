@@ -75,7 +75,9 @@ class Dive < ApplicationRecord
 
   # 通知の本文（称号なし）：「インスタ 32分 この時間で、洗濯機が1回まわせた」
   def notification_body
-    "#{app_name} #{duration_label} この時間で、#{conversion_text}"
+    body = "#{app_name} #{duration_label} この時間で、#{conversion_text}"
+    body += "\n浮上し忘れていませんか？次からはアプリから離れてからロック。" if duration_seconds.to_i >= 3600
+    body
   end
 
   def title

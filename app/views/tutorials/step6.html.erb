@@ -1,0 +1,60 @@
+<% content_for :title, "観測員登録 6/6" %>
+<%= render "tutorials/progress", step: 6 %>
+
+<div class="bg-base-100 rounded-box card-flat grain p-5 space-y-5">
+  <div class="text-center">
+    <h1 class="text-xl font-extrabold">🧪 動作テスト</h1>
+    <p class="text-xs opacity-70 mt-1">テストは5分未満なので、<br>沈没報告は公開されません。</p>
+  </div>
+
+  <% if @received %>
+    <div class="py-6 text-center">
+      <p class="text-6xl">📡</p>
+      <p class="text-lg font-extrabold text-primary mt-2">受信しました！<br>設定完了です</p>
+    </div>
+    <%= button_to "観測員登録を完了する", complete_tutorial_path, class: "btn btn-primary w-full" %>
+  <% else %>
+    <% apps = current_user.apps.map(&:name) %>
+    <ol class="space-y-3">
+      <li class="flex items-center gap-3 rounded-box border-2 border-secondary bg-secondary/10 p-4">
+        <span class="flex-none w-9 h-9 rounded-full bg-secondary text-secondary-content font-black grid place-items-center">1</span>
+        <span>
+          <span class="block font-bold">観測したいアプリを開く</span>
+          <% if apps.any? %><span class="block text-xs opacity-70 mt-1">登録したアプリ：<%= apps.join("、") %></span><% end %>
+        </span>
+      </li>
+      <li class="flex items-center gap-3 rounded-box border-2 border-secondary bg-secondary/10 p-4">
+        <span class="flex-none w-9 h-9 rounded-full bg-secondary text-secondary-content font-black grid place-items-center">2</span>
+        <span>
+          <span class="block font-bold">すぐ閉じて、<br>この画面に戻ってくる</span>
+        </span>
+      </li>
+      <li class="rounded-box border-2 border-primary bg-primary/10 p-4 space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="flex-none w-9 h-9 rounded-full bg-primary text-primary-content font-black grid place-items-center">3</span>
+          <span class="block font-bold">戻ってきたら、<br>このボタンを押す</span>
+        </div>
+        <%= link_to tutorial_path(6, retry: 1), class: "btn btn-primary w-full text-base" do %>
+          📡 受信を確認する
+        <% end %>
+        <% if params[:retry].present? %>
+          <div class="rounded-field bg-base-300/70 p-3 text-sm text-center">
+            <p class="font-bold">まだ受信していません</p>
+            <p class="text-xs opacity-80 mt-1">先に1と2をやってから、<br>もう一度押してください。</p>
+          </div>
+        <% end %>
+      </li>
+    </ol>
+
+    <details class="text-xs opacity-80 bg-base-300/50 rounded-box p-3">
+      <summary class="font-bold cursor-pointer">うまくいかないときは</summary>
+      <ul class="list-disc list-inside mt-2 space-y-1">
+        <li>オートメーションのスイッチが<br>「オン」になっているか</li>
+        <li>「実行前に確認」が「オフ」になっているか</li>
+        <li>URLを途中で切らずに全部貼れているか</li>
+        <li>電波のある場所で試しているか</li>
+      </ul>
+    </details>
+    <%= button_to "あとでやる（スキップ）", complete_tutorial_path, class: "btn btn-ghost btn-sm w-full" %>
+  <% end %>
+</div>

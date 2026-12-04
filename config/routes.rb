@@ -33,7 +33,7 @@ Rails.application.routes.draw do
     post :fake
   end
 
-  get "tutorial/:step", to: "tutorials#show", as: :tutorial, constraints: { step: /[1-5]/ }
+  get "tutorial/:step", to: "tutorials#show", as: :tutorial, constraints: { step: /[1-6]/ }
   post "tutorial/complete", to: "tutorials#complete", as: :complete_tutorial
 
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
