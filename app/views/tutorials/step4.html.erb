@@ -4,7 +4,7 @@
 <div class="space-y-4">
   <div class="bg-base-100 rounded-box card-flat grain p-5">
     <h1 class="text-xl font-extrabold mb-2">🔗 ショートカットを設定しよう</h1>
-    <p class="text-sm">このアプリのキモです。<br>アプリ1つにつき<strong class="text-secondary">「開いたとき」「閉じたとき」の2つ</strong>の<br>オートメーションを作ります。</p>
+    <p class="text-sm">このアプリのキモです。<br>アプリ1つにつき<strong class="text-secondary">「開いたとき」「閉じたとき」</strong>の<br>2つのショートカットを作ります。</p>
   </div>
 
   <div class="bg-base-100 rounded-box card-flat grain p-5">
@@ -13,33 +13,55 @@
   </div>
 
   <div class="bg-base-100 rounded-box card-flat grain p-5">
-    <h2 class="font-bold mb-3">② 「開いたとき」のオートメーション</h2>
-    <ol class="space-y-3 text-sm">
+    <h2 class="font-bold mb-1">② 「開いたとき」のショートカット</h2>
+    <p class="text-xs opacity-70 mb-4">例：メモアプリを観測する場合の画面です。</p>
+    <ol class="space-y-5 text-sm">
       <% [
-        ["🧩", "iPhoneの<strong>「ショートカット」</strong>アプリを開く"],
-        ["🤖", "下の<strong>「オートメーション」</strong>タブ →<br>右上の<strong>「＋」</strong>"],
-        ["📱", "<strong>「App」</strong>を選ぶ →<br>「アプリ」で、観測したいアプリを選ぶ"],
-        ["✅", "<strong>「開いている」だけ</strong>にチェック<br>（「閉じている」は外す）"],
-        ["⚡", "<strong>「すぐに実行」</strong>を選び、<br>「実行時に通知」はオフ →「次へ」"],
-        ["🆕", "<strong>「新規の空のオートメーション」</strong>→「アクションを追加」"],
-        ["🌐", "検索で<strong>「URLの内容を取得」</strong>を選ぶ"],
-        ["📋", "URLの部分に、さっきコピーした<br><strong>「開いたとき用」</strong>のURLを貼る →「完了」"]
-      ].each_with_index do |(emoji, text), i| %>
+        ["iPhoneの<strong>「ショートカット」</strong>アプリを開く", nil, "01_app", "w-24"],
+        ["右下の<strong>「＋」</strong>をタップ", nil, "02_plus", "w-40"],
+        ["「どのような操作を実行しますか？」<br>と出たら、右上の<strong>「編集」</strong>をタップ", nil, "03_edit", nil],
+        ["下の<strong>「オートメーション」</strong>をタップ", nil, "04_auto", nil],
+        ["一覧の「アプリ」の中にある<br><strong>「アプリ」</strong>を選ぶ", "少し下にスクロールすると出てきます", "05_app", nil],
+        ["青い<strong>「アプリ」</strong>の文字をタップ", nil, "06_apptoken", nil],
+        ["<strong>観測したいアプリ</strong>を検索して選ぶ", "例：メモを観測するなら、メモを選ぶ", "07_pick", nil],
+        ["<strong>「開いた」</strong>になっていることを確認", "「閉じた」になっていたら、タップして変える", "08_opened", nil],
+        ["「とき」の横の<strong>丸い矢印</strong>をタップして、<br>スイッチを次のとおりにする", "「オートメーション」：オン<br>「通知」：オフ<br>「実行前に確認」：オフ（出ている場合）", "09_toggles", nil],
+        ["画面下の<strong>「検索」</strong>に<strong>「URLの内容」</strong>と入力して、<br><strong>「URLの内容を取得」</strong>をタップ", nil, "09_search", nil],
+        ["青い<strong>「URL」</strong>の文字をタップして、<br>①の<strong>「開いたとき用」</strong>のURLを貼る", "貼ると「https://numa-kansoku…」<br>から始まる文字に変わります", "11_pasted", nil],
+        ["左上の<strong>「＜」</strong>で戻ったら完成", "上の「新規ショートカット」をタップすると、<br>名前を変えられます（例：メモ沈没）", nil, nil]
+      ].each_with_index do |(text, note, image, size), i| %>
         <li class="flex gap-3">
           <span class="flex-none w-7 h-7 rounded-full bg-primary text-primary-content text-xs font-bold grid place-items-center"><%= i + 1 %></span>
-          <span><%= emoji %> <%= text.html_safe %></span>
+          <div class="flex-1 min-w-0">
+            <p><%= text.html_safe %></p>
+            <% if note %><p class="mt-1 text-xs text-secondary"><%= note.html_safe %></p><% end %>
+            <% if image %>
+              <%= image_tag "/tutorial/#{image}.jpg", alt: "", loading: "lazy", class: "mt-2 rounded-field border hairline #{size || 'w-full'}" %>
+            <% end %>
+          </div>
         </li>
       <% end %>
     </ol>
+    <p class="text-xs opacity-60 mt-5">※ iPhoneのバージョンによって、<br>画面の見た目が少し違うことがあります。</p>
   </div>
 
   <div class="bg-base-100 rounded-box card-flat grain p-5">
-    <h2 class="font-bold mb-2">③ 「閉じたとき」のオートメーション</h2>
+    <h2 class="font-bold mb-2">③ 「閉じたとき」のショートカット</h2>
     <p class="text-sm">②と同じ手順で、もう1つ作ります。<br>違うのは2か所だけです。</p>
     <ul class="text-sm list-disc list-inside mt-2 space-y-1">
-      <li><strong>「閉じている」だけ</strong>にチェック</li>
-      <li>貼るURLは<strong>「閉じたとき用」</strong></li>
+      <li>8で<strong>「閉じた」</strong>に変える</li>
+      <li>11で貼るURLは<strong>「閉じたとき用」</strong></li>
     </ul>
+    <div class="mt-4 rounded-field border border-secondary/60 bg-secondary/10 p-3 text-sm">
+      <p class="font-bold text-secondary">💡 複製すると、かんたんに作れます</p>
+      <ol class="mt-2 space-y-1 list-decimal list-inside">
+        <li>②のショートカットを<strong>長押し</strong>して<strong>「複製」</strong></li>
+        <li>できたコピーを長押しして<strong>「編集」</strong></li>
+        <li>8と11だけ変えたら完成</li>
+      </ol>
+      <%= image_tag "/tutorial/13_dup.jpg", alt: "", loading: "lazy", class: "mt-2 rounded-field border hairline w-full" %>
+      <p class="mt-2 text-xs opacity-80">長押しメニューの「名称変更」で、<br>名前も変えておくと見分けやすいです。</p>
+    </div>
   </div>
 
   <div class="bg-base-100 rounded-box card-flat grain p-5">

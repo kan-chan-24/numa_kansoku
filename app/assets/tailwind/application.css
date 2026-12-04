@@ -155,3 +155,6 @@ p, li { text-wrap: pretty; }
 .lv-dot-on-4 { background: #e0b25c; }
 .lv-dot-on-5 { background: #dc8048; }
 .lv-dot-on-6, .lv-dot-on-7 { background: #ff6b5a; }
+
+/* 「…」のかたまりは途中で改行しない（budoux_controller.js が付ける） */
+.nw { white-space: nowrap; }
