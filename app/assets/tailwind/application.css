@@ -158,3 +158,29 @@ p, li { text-wrap: pretty; }
 
 /* 「…」のかたまりは途中で改行しない（budoux_controller.js が付ける） */
 .nw { white-space: nowrap; display: inline-block; }
+
+/* スタンプ：押せるボタンに見せる（うっすら背景＋下側の影、押すと沈む） */
+.stamp-btn {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .45rem 1rem; border-radius: 9999px;
+  font-size: .85rem; font-weight: 700; line-height: 1;
+  color: var(--color-base-content);
+  background: color-mix(in oklab, var(--color-base-content) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 22%, transparent);
+  box-shadow: 0 3px 0 color-mix(in oklab, black 45%, transparent);
+  transition: transform .08s, box-shadow .08s, background .15s;
+  cursor: pointer;
+}
+.stamp-btn:hover { background: color-mix(in oklab, var(--color-base-content) 18%, transparent); }
+.stamp-btn:active { transform: translateY(3px); box-shadow: 0 0 0 transparent; }
+.stamp-btn-on {
+  color: var(--color-secondary-content);
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+}
+.stamp-btn-on:hover { background: var(--color-secondary); }
+.stamp-count {
+  font-family: ui-monospace, monospace; font-size: .75rem;
+  padding: .1rem .4rem; border-radius: 9999px;
+  background: color-mix(in oklab, black 25%, transparent);
+}

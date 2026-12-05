@@ -39,8 +39,8 @@
     <% NumaRules::STAMPS.each do |kind, label| %>
       <% mine = feed_item.reacted_by?(current_user, kind) %>
       <%= button_to feed_item_reactions_path(feed_item, kind: kind),
-            class: "btn btn-xs rounded-full font-medium #{mine ? 'btn-secondary' : 'btn-ghost border hairline bg-transparent'}" do %>
-        <%= label %><% if counts[kind] %> <span class="font-mono"><%= counts[kind] %></span><% end %>
+            class: "stamp-btn #{'stamp-btn-on' if mine}" do %>
+        <%= label %><% if counts[kind] %><span class="stamp-count"><%= counts[kind] %></span><% end %>
       <% end %>
     <% end %>
   </div>
