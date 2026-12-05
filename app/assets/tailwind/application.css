@@ -157,4 +157,4 @@ p, li { text-wrap: pretty; }
 .lv-dot-on-6, .lv-dot-on-7 { background: #ff6b5a; }
 
 /* 「…」のかたまりは途中で改行しない（budoux_controller.js が付ける） */
-.nw { white-space: nowrap; }
+.nw { white-space: nowrap; display: inline-block; }
