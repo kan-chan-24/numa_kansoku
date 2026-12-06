@@ -57,8 +57,10 @@
   </div>
 
   <% counts = feed_item.reaction_counts %>
-  <div class="flex flex-wrap gap-1.5 px-4 pb-4">
-    <% NumaRules::STAMPS.each do |kind, label| %>
+  <%# スタンプは横スクロールの1行。押された数が多いものから手前に並べる（同数なら元の順） %>
+  <% stamps = NumaRules::STAMPS.to_a.each_with_index.sort_by { |(kind, _), i| [-counts.fetch(kind, 0), i] }.map(&:first) %>
+  <div class="stamp-row px-4 pb-4">
+    <% stamps.each do |kind, label| %>
       <% mine = feed_item.reacted_by?(current_user, kind) %>
       <%= button_to feed_item_reactions_path(feed_item, kind: kind),
             class: "stamp-btn #{'stamp-btn-on' if mine}" do %>

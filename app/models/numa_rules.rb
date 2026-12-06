@@ -78,7 +78,8 @@ module NumaRules
     "okaeri"   => "おかえり",
     "fukasugi" => "深すぎ",
     "wakaru"   => "わかる",
-    "honto"    => "ほんとに？"
+    "honto"    => "ほんとに？",
+    "shoganai" => "しょうがないね"
   }.freeze
 
   ICONS = %w[🐸 🐟 🐙 🦆 🐢 🦦 🐡 🦀 🪼 🐳 🦭 🐊].freeze

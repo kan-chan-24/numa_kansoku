@@ -221,3 +221,14 @@ p, li { text-wrap: pretty; }
   margin-left: .5rem; font-size: .7rem; opacity: .7;
   padding: .1rem .45rem; border-radius: 9999px; border: 1px solid currentColor;
 }
+
+/* スタンプ行：ひとことと同じく横スクロール1行 */
+.stamp-row {
+  display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none;
+  padding-top: .15rem; -webkit-overflow-scrolling: touch;
+  mask-image: linear-gradient(to right, #000 85%, transparent);
+  -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+}
+.stamp-row::-webkit-scrollbar { display: none; }
+.stamp-row form { flex: none; }
+.stamp-row form:last-child { padding-right: 2.5rem; }
