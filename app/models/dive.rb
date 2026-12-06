@@ -7,6 +7,11 @@ class Dive < ApplicationRecord
 
   validates :app_key, :app_name, presence: true
   validates :started_at, presence: true
+  validates :excuse, inclusion: { in: NumaRules::EXCUSES.keys }, allow_nil: true
+
+  def excuse_label
+    NumaRules::EXCUSES[excuse]
+  end
 
   scope :published, -> { where(status: [:surfaced, :unmeasurable]) }
   scope :this_week, -> { where(started_at: Time.current.beginning_of_week..) }

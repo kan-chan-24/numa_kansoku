@@ -162,8 +162,8 @@ p, li { text-wrap: pretty; }
 /* スタンプ：押せるボタンに見せる（うっすら背景＋下側の影、押すと沈む） */
 .stamp-btn {
   display: inline-flex; align-items: center; gap: .4rem;
-  padding: .45rem 1rem; border-radius: 9999px;
-  font-size: .85rem; font-weight: 700; line-height: 1;
+  padding: .45rem .7rem; border-radius: 9999px;
+  font-size: .8rem; font-weight: 700; line-height: 1; white-space: nowrap;
   color: var(--color-base-content);
   background: color-mix(in oklab, var(--color-base-content) 12%, transparent);
   border: 1px solid color-mix(in oklab, var(--color-base-content) 22%, transparent);
@@ -183,4 +183,41 @@ p, li { text-wrap: pretty; }
   font-family: ui-monospace, monospace; font-size: .75rem;
   padding: .1rem .4rem; border-radius: 9999px;
   background: color-mix(in oklab, black 25%, transparent);
+}
+
+/* 言い訳ひとこと：吹き出し＋自分のカードだけの選択メニュー */
+.excuse-bubble {
+  display: inline-block; font-size: .85rem; padding: .35rem .75rem;
+  border-radius: .9rem .9rem .9rem .2rem;
+  background: color-mix(in oklab, black 28%, transparent);
+}
+.excuse-menu > summary { list-style: none; }
+.excuse-menu > summary::-webkit-details-marker { display: none; }
+.excuse-toggle {
+  display: inline-flex; align-items: center; padding: .35rem .8rem; border-radius: 9999px;
+  font-size: .8rem; font-weight: 700; cursor: pointer;
+  border: 1px dashed color-mix(in oklab, var(--color-base-content) 40%, transparent);
+}
+.excuse-menu[open] .excuse-toggle { border-style: solid; }
+.excuse-options {
+  display: flex; gap: .45rem; margin-top: .6rem;
+  overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+  padding-bottom: .35rem; scrollbar-width: none;
+  /* 右端をふわっと消して「まだ続く」ことを伝える */
+  mask-image: linear-gradient(to right, #000 85%, transparent);
+  -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+}
+.excuse-options::-webkit-scrollbar { display: none; }
+.excuse-options form { flex: none; scroll-snap-align: start; }
+.excuse-options form:last-child { padding-right: 2.5rem; }
+.excuse-option {
+  white-space: nowrap; font-size: .8rem; padding: .5rem .85rem; border-radius: 9999px;
+  background: color-mix(in oklab, black 28%, transparent); cursor: pointer;
+}
+.excuse-option-on { outline: 2px solid var(--color-secondary); outline-offset: -2px; }
+.excuse-option-clear { opacity: .75; background: transparent; border: 1px dashed color-mix(in oklab, var(--color-base-content) 35%, transparent); }
+.excuse-menu > summary.excuse-bubble { cursor: pointer; }
+.excuse-edit {
+  margin-left: .5rem; font-size: .7rem; opacity: .7;
+  padding: .1rem .45rem; border-radius: 9999px; border: 1px solid currentColor;
 }

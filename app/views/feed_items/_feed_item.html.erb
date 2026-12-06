@@ -26,6 +26,28 @@
         <span class="opacity-70">この時間があれば…</span><br>
         <span class="font-bold text-secondary">✦ <%= dive.conversion_text %></span>
       </p>
+      <% if dive.user_id == current_user.id %>
+        <%# 自分のカード：添えたひとこと自体をタップすると変えられる（行を増やさない） %>
+        <details class="excuse-menu mt-3">
+          <% if dive.excuse_label %>
+            <summary class="excuse-bubble">💬 <%= dive.excuse_label %><span class="excuse-edit">変える</span></summary>
+          <% else %>
+            <summary class="excuse-toggle">💬 ひとことを添える</summary>
+          <% end %>
+          <%# 選択肢は横スクロールの1行にして、カードを縦に間延びさせない %>
+          <div class="excuse-options">
+            <% NumaRules::EXCUSES.each do |kind, label| %>
+              <%= button_to label, dive_excuse_path(dive, kind: kind), method: :patch,
+                    class: "excuse-option #{'excuse-option-on' if dive.excuse == kind}" %>
+            <% end %>
+            <% if dive.excuse %>
+              <%= button_to "取り消す", dive_excuse_path(dive), method: :delete, class: "excuse-option excuse-option-clear" %>
+            <% end %>
+          </div>
+        </details>
+      <% elsif dive.excuse_label %>
+        <p class="excuse-bubble mt-3">💬 <%= dive.excuse_label %></p>
+      <% end %>
     <% elsif feed_item.paused? %>
       <p class="mt-3 font-bold"><%= user.nickname %>さんが観測を拒否しました</p>
       <p class="text-xs opacity-60 mt-1">いま何をしているかは、誰にもわかりません。</p>
@@ -35,7 +57,7 @@
   </div>
 
   <% counts = feed_item.reaction_counts %>
-  <div class="flex flex-wrap gap-2 px-4 pb-4">
+  <div class="flex flex-wrap gap-1.5 px-4 pb-4">
     <% NumaRules::STAMPS.each do |kind, label| %>
       <% mine = feed_item.reacted_by?(current_user, kind) %>
       <%= button_to feed_item_reactions_path(feed_item, kind: kind),

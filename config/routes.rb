@@ -14,6 +14,9 @@ Rails.application.routes.draw do
   get "cron/expire", to: "cron#expire"
 
   get "timeline", to: "timelines#index", as: :timeline
+  resources :dives, only: [] do
+    resource :excuse, only: [:update, :destroy]
+  end
   resources :feed_items, only: [] do
     resources :reactions, only: :create
   end

@@ -62,10 +62,23 @@ module NumaRules
     [10,  "スマホの写真が%{n}百枚整理できました"]
   ].freeze
 
+  # 自分の沈没カードに添えられる「ひとこと」（選択式・変更可）。添えなければ「ガチ」
+  EXCUSES = {
+    "screen_off" => "そのまま画面消しちゃった",
+    "slept"      => "寝落ちしちゃった",
+    "bgm"        => "BGM代わりに流してた",
+    "research"   => "調べ物してて。",
+    "waiting"    => "待ち時間だったから。",
+    "no_regret"  => "後悔はしてない！",
+    "regret"     => "後悔してる…",
+    "serious"    => "マジです。"
+  }.freeze
+
   STAMPS = {
     "okaeri"   => "おかえり",
     "fukasugi" => "深すぎ",
-    "wakaru"   => "わかる"
+    "wakaru"   => "わかる",
+    "honto"    => "ほんとに？"
   }.freeze
 
   ICONS = %w[🐸 🐟 🐙 🦆 🐢 🦦 🐡 🦀 🪼 🐳 🦭 🐊].freeze
